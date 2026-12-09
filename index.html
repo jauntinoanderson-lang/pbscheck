@@ -1,0 +1,18 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>NY Fuel Tank Registration Check: is yours expired?</title><meta name=description content="Search any New York building&#x27;s petroleum bulk storage (PBS) registration status and avoid DEC fines."><link rel=canonical href="https://pbscheck.com/">
+<style>body{font-family:-apple-system,system-ui,Segoe UI,Roboto,sans-serif;max-width:760px;margin:0 auto;padding:24px;color:#111;line-height:1.55}
+a{color:#1d4ed8}h1{font-size:1.7rem;line-height:1.25}.badge{display:inline-block;padding:4px 10px;border-radius:999px;color:#fff;font-weight:600}
+table{border-collapse:collapse;width:100%}td{padding:6px 4px;border-bottom:1px solid #eee}td:first-child{color:#555;width:40%}
+.cta{display:inline-block;background:#111;color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin:6px 6px 6px 0}
+.box{background:#f6f6f4;padding:16px;border-radius:12px;margin:18px 0}footer{font-size:.8rem;color:#666;margin-top:40px}
+input,select{font-size:1rem;padding:10px;width:100%;box-sizing:border-box;margin:6px 0;border:1px solid #ccc;border-radius:8px}</style></head><body><p><a href="/">NY Tank Registration Check</a></p><h1>Is your building's fuel tank registration expired?</h1>
+<p><b>5,308</b> active New York tank facilities are running on an expired state registration, and <b>3,709</b> more expire within six months. In DEC enforcement orders, staff has generally sought $5,000 to $10,000 for an overdue registration alone.</p>
+<input id=q placeholder="Search address, building name, zip or PBS number" autofocus><div id=r></div>
+<div class=box><b>Plans</b><br>Free: search anytime. Reminders: $49 a year. Done-for-you renewal: $299 plus state fees.<br><a class=cta href="mailto:heyjuantino@gmail.com?subject=Tank%20registration%20help&body=">Request renewal help</a></div>
+<script>let D=[];fetch('/index.json').then(r=>r.json()).then(j=>D=j);const L={expired:'Expired',soon:'Expires soon',ok:'Current',unknown:'Unknown'};
+q.oninput=()=>{const s=q.value.toLowerCase().trim();if(s.length<3){r.innerHTML='';return}
+const m=D.filter(x=>(x[0]+' '+x[1]+' '+x[2]+' '+x[3]+' '+x[4]).toLowerCase().includes(s)).slice(0,50);
+r.innerHTML=m.length?'<ul>'+m.map(x=>`<li><a href="${x[5]}">${x[2]}, ${x[3]} ${x[4]}</a> (${x[1]}) - <b>${L[x[6]]}</b></li>`).join('')+'</ul>':'<p>Not on our list. Your registration may be current, your building may not be in the program, or it may be in Nassau, Suffolk, Westchester or Cortland, which run their own programs.</p>'}</script>
+<footer>Not affiliated with the NYS Department of Environmental Conservation. Not legal advice. Data from the NYS DEC
+<a href="https://data.ny.gov/Energy-Environment/Bulk-Storage-Facilities-in-New-York-State/pteg-c78n">Bulk Storage Facilities dataset</a>,
+updated 2026-12-09; DEC records may lag recent filings. Nassau, Suffolk, Westchester and Cortland run their own tank programs.</footer></body></html>
